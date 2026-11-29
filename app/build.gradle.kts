@@ -22,8 +22,8 @@ android {
         applicationId = "com.monospace.battery"
         minSdk = 24
         targetSdk = 37
-        versionCode = 15
-        versionName = "1.2.3"
+        versionCode = 16
+        versionName = "1.2.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
