@@ -4,11 +4,8 @@ import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
-import androidx.glance.Image
-import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionStartActivity
@@ -18,11 +15,8 @@ import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
-import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.size
 import com.monospace.battery.MainActivity
 import com.monospace.battery.R
 
@@ -47,18 +41,15 @@ fun LockedWidgetContent() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                provider = ImageProvider(R.drawable.task),
-                contentDescription = null,
-                modifier = GlanceModifier.size(32.dp),
-                colorFilter = ColorFilter.tint(GlanceTheme.colors.primary)
+            WidgetHeadingText(
+                text = context.getString(R.string.widget_locked_title),
+                fontSize = 16.sp
             )
 
-            Spacer(modifier = GlanceModifier.height(8.dp))
-
-            WidgetHeadingText(text = "Premium Widget", fontSize = 16.sp)
-
-            WidgetLabelText(text = "Tap to unlock", fontSize = 12.sp)
+            WidgetLabelText(
+                text = context.getString(R.string.widget_locked_subtitle),
+                fontSize = 12.sp
+            )
         }
     }
 }
