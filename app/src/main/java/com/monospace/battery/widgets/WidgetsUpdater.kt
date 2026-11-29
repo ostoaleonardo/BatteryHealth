@@ -14,6 +14,7 @@ import com.monospace.battery.widgets.cycles.ChargeCyclesWidget
 import com.monospace.battery.widgets.cycles.ChargeCyclesWidgetReceiver
 import com.monospace.battery.widgets.pager.BatteryPagerWidget
 import com.monospace.battery.widgets.pager.BatteryPagerWidgetReceiver
+import java.util.concurrent.CancellationException
 
 object WidgetsUpdater {
 
@@ -47,6 +48,8 @@ object WidgetsUpdater {
                     updateAppWidgetState(context, id) { it[REFRESH_KEY] = System.nanoTime() }
                     widget.update(context, id)
                 }.onFailure {
+                    if (it is CancellationException) throw it
+
                     CrashReporter.record(
                         TAG,
                         "Widget refresh failed",
@@ -57,6 +60,7 @@ object WidgetsUpdater {
                 }
             }
         }.onFailure {
+            if (it is CancellationException) throw it
             CrashReporter.record(TAG, "Widget lookup failed: $name", it)
         }
     }
