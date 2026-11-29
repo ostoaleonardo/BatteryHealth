@@ -1,7 +1,10 @@
 package com.monospace.battery.core.utils
 
+import android.app.ForegroundServiceStartNotAllowedException
+import android.os.Build
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+import java.util.concurrent.CancellationException
 
 object CrashReporter {
 
@@ -26,7 +29,14 @@ object CrashReporter {
     fun record(tag: String, message: String, error: Throwable, vararg keys: Pair<String, Any>) {
         Log.e(tag, message, error)
         keys.forEach { (name, value) -> key(name, value) }
-        log("$tag: $message")
+        log("$tag: $message (${error.javaClass.simpleName})")
+        if (isExpected(error)) return
+
         runCatching { FirebaseCrashlytics.getInstance().recordException(error) }
     }
+
+    private fun isExpected(error: Throwable): Boolean =
+        error is CancellationException ||
+                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                        error is ForegroundServiceStartNotAllowedException)
 }
