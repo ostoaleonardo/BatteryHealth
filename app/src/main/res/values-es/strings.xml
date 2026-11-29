@@ -49,6 +49,8 @@
 
     <!-- Strings used for the widget purchase bottom sheet -->
     <string name="widget_purchase_description">Desbloquea herramientas profesionales: alertas avanzadas, widgets exclusivos y análisis completo del historial.</string>
+    <string name="widget_locked_title">Desbloquea Pro</string>
+    <string name="widget_locked_subtitle">Toca para obtener widgets</string>
     <string name="widget_purchase_no_purchases_found">No se encontraron compras para este producto</string>
     <string name="widget_purchase_no_restorable_purchases">No se encontraron compras restaurables</string>
     <string name="widget_purchase_error_service_unavailable">El servicio de Google Play no está disponible</string>
