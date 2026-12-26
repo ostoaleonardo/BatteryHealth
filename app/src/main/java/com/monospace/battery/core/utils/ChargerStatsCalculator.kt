@@ -12,12 +12,12 @@ object ChargerStatsCalculator {
         history: List<BatteryHistoryEntry>,
         currentLevel: Int?,
         now: Long
-    ): List<ChargerStats> = sessions.groupBy { it.chargeSource }.map { (source, group) ->
+    ): List<ChargerStats> = sessions.groupBy { it.chargeSource }.map { [source, group] ->
         val rates = mutableListOf<Float>()
         var totalTemp = 0f
         var tempCount = 0
 
-        for ((_, startTime, rawEnd, startLevel, rawEndLevel) in group) {
+        for ([_, startTime, rawEnd, startLevel, rawEndLevel] in group) {
             val endTime = rawEnd ?: now
             val durationMins = (endTime - startTime) / 60000f
 

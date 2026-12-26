@@ -48,7 +48,7 @@ object AlertRules {
         var total = 0L
         var onSince = if (!events.first().isScreenOn) since else -1L
 
-        for ((_, timestamp, isScreenOn) in events) {
+        for ([_, timestamp, isScreenOn] in events) {
             if (isScreenOn) {
                 if (onSince < 0) onSince = timestamp
             } else if (onSince >= 0) {

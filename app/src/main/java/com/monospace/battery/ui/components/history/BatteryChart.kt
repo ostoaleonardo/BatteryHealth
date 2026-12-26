@@ -71,7 +71,7 @@ fun BatteryChart(entries: List<BatteryHistoryEntry>) {
                 val guideLineColor = color.copy(alpha = guideLineAlpha)
 
                 val yLevels = listOf(0f to "100%", height / 2 to "50%", height to "0%")
-                yLevels.forEach { (y, label) ->
+                yLevels.forEach { [y, label] ->
                     drawLine(guideLineColor, start = Offset(0f, y), end = Offset(width, y))
                     drawText(
                         textMeasurer = textMeasurer,
@@ -97,7 +97,7 @@ fun BatteryChart(entries: List<BatteryHistoryEntry>) {
                         listOf(width / 2 to dateFormat.format(Date(maxTime)))
                     }
 
-                    xLabels.forEach { (x, label) ->
+                    xLabels.forEach { [x, label] ->
                         val textLayoutResult = textMeasurer.measure(label, labelStyle)
                         drawText(
                             textLayoutResult = textLayoutResult,
