@@ -4,13 +4,14 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.monospace.battery.core.constants.Constants
+import com.monospace.battery.core.constants.CrashConstants
 import com.monospace.battery.core.utils.CrashReporter
 import com.monospace.battery.data.local.PreferenceManager
 import com.monospace.battery.data.local.WidgetsUtils
 
 class BatteryAlertReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        CrashReporter.log("Receiver action: ${intent.action}")
+        CrashReporter.log("${CrashConstants.LOG_RECEIVER_ACTION}: ${intent.action}")
 
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
@@ -36,7 +37,7 @@ class BatteryAlertReceiver : BroadcastReceiver() {
 
         if (alertsActive || prefs.getAlert(Constants.KEY_ACTIVE_MONITORING, false)) {
             runCatching { BatteryAlertService.start(context) }.onFailure {
-                CrashReporter.record(TAG, "Could not start alert service", it)
+                CrashReporter.record(TAG, CrashConstants.ERROR_SERVICE_START, it)
             }
         }
     }

@@ -27,6 +27,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.state.PreferencesGlanceStateDefinition
+import com.monospace.battery.core.constants.CrashConstants
 import com.monospace.battery.core.constants.WidgetConstants
 import com.monospace.battery.core.utils.BatteryMockUtils
 import com.monospace.battery.core.utils.CrashReporter
@@ -104,7 +105,7 @@ class NextPageAction : ActionCallback {
         glanceId: GlanceId,
         parameters: ActionParameters
     ) {
-        CrashReporter.log("Pager widget next page")
+        CrashReporter.log(CrashConstants.LOG_PAGER_NEXT_PAGE)
 
         updateAppWidgetState(context, glanceId) { prefs ->
             prefs[BatteryPagerWidget.PAGE_KEY] =

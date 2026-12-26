@@ -17,6 +17,7 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.queryProductDetails
+import com.monospace.battery.core.constants.CrashConstants
 import com.monospace.battery.core.utils.CrashReporter
 import com.monospace.battery.data.local.WidgetsUtils
 import kotlinx.coroutines.Dispatchers
@@ -84,8 +85,10 @@ class PurchaseManager(
 
                 else -> {
                     Log.e(TAG, "Purchases Update Error: Code $responseCode - $debugMessage")
-                    CrashReporter.key("billing_update_code", responseCode)
-                    CrashReporter.log("Purchases update error: $responseCode $debugMessage")
+                    CrashReporter.key(CrashConstants.KEY_BILLING_UPDATE_CODE, responseCode)
+                    CrashReporter.log(
+                        "${CrashConstants.LOG_BILLING_UPDATE_ERROR}: $responseCode $debugMessage"
+                    )
                     emitError(responseCode)
                 }
             }
@@ -315,9 +318,9 @@ class PurchaseManager(
                     )
                     .build()
                 val result = billingClient.launchBillingFlow(activity, flowParams)
-                CrashReporter.key("billing_launch_code", result.responseCode)
+                CrashReporter.key(CrashConstants.KEY_BILLING_LAUNCH_CODE, result.responseCode)
                 CrashReporter.log(
-                    "launchBillingFlow ${it.productId}: ${result.responseCode} ${result.debugMessage}"
+                    "${CrashConstants.LOG_BILLING_LAUNCH} ${it.productId}: ${result.responseCode} ${result.debugMessage}"
                 )
             } ?: run {
                 Log.e(TAG, "Cannot launch flow: ProductDetails is null")

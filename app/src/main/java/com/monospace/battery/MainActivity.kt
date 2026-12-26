@@ -31,6 +31,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.monospace.battery.core.constants.Constants
+import com.monospace.battery.core.constants.CrashConstants
 import com.monospace.battery.core.constants.WidgetConstants
 import com.monospace.battery.core.utils.AppUtils
 import com.monospace.battery.core.utils.CrashReporter
@@ -115,7 +116,7 @@ class MainActivity : ComponentActivity() {
                 val currentRoute = navBackStackEntry?.destination?.route
 
                 LaunchedEffect(currentRoute) {
-                    CrashReporter.key("last_screen", currentRoute ?: "none")
+                    CrashReporter.key(CrashConstants.KEY_LAST_SCREEN, currentRoute ?: "none")
                 }
 
                 val context = LocalContext.current
@@ -253,7 +254,7 @@ class MainActivity : ComponentActivity() {
         runCatching {
             if (shouldRun) BatteryAlertService.start(this) else BatteryAlertService.stop(this)
         }.onFailure {
-            CrashReporter.record(TAG, "Could not update monitoring service", it)
+            CrashReporter.record(TAG, CrashConstants.ERROR_MONITORING_UPDATE, it)
         }
     }
 

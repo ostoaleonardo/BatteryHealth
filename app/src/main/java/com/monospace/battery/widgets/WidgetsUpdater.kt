@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
+import com.monospace.battery.core.constants.CrashConstants
 import com.monospace.battery.core.utils.CrashReporter
 import com.monospace.battery.widgets.charging.BatteryLevelWidget
 import com.monospace.battery.widgets.charging.BatteryLevelWidgetReceiver
@@ -40,7 +41,7 @@ object WidgetsUpdater {
             val appWidgetIds = AppWidgetManager.getInstance(context)
                 .getAppWidgetIds(ComponentName(context, receiver))
 
-            CrashReporter.key("widgets_${name}_count", appWidgetIds.size)
+            CrashReporter.key(CrashConstants.KEY_WIDGET_COUNT.format(name), appWidgetIds.size)
 
             appWidgetIds.forEach { appWidgetId ->
                 runCatching {
@@ -52,16 +53,16 @@ object WidgetsUpdater {
 
                     CrashReporter.record(
                         TAG,
-                        "Widget refresh failed",
+                        CrashConstants.ERROR_WIDGET_REFRESH,
                         it,
-                        "widget" to name,
-                        "appWidgetId" to appWidgetId
+                        CrashConstants.KEY_WIDGET to name,
+                        CrashConstants.KEY_APP_WIDGET_ID to appWidgetId
                     )
                 }
             }
         }.onFailure {
             if (it is CancellationException) throw it
-            CrashReporter.record(TAG, "Widget lookup failed: $name", it)
+            CrashReporter.record(TAG, "${CrashConstants.ERROR_WIDGET_LOOKUP}: $name", it)
         }
     }
 }
