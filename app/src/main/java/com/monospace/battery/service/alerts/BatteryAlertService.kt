@@ -17,6 +17,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.monospace.battery.MainActivity
 import com.monospace.battery.R
@@ -305,6 +306,12 @@ class BatteryAlertService : Service() {
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
 
+        val notificationManager = NotificationManagerCompat.from(this)
+        val channel =
+            notificationManager.getNotificationChannelCompat(Constants.SERVICE_CHANNEL_ID)
+        CrashReporter.key("fgs_channel_importance", channel?.importance ?: -1)
+        CrashReporter.key("fgs_notifications_enabled", notificationManager.areNotificationsEnabled())
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
                 Constants.NOTIFICATION_SERVICE_ID,
@@ -314,9 +321,11 @@ class BatteryAlertService : Service() {
         } else {
             startForeground(Constants.NOTIFICATION_SERVICE_ID, notification)
         }
+        CrashReporter.log("startForeground returned")
     }.onFailure { reportError("startForeground failed", it) }.isSuccess
 
     override fun onDestroy() {
+        CrashReporter.log("Service onDestroy")
         CrashReporter.key("service_running", false)
 
         if (receiverRegistered) {
@@ -339,6 +348,7 @@ class BatteryAlertService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        CrashReporter.log("Service onStartCommand action=${intent?.action} restart=${intent == null}")
         if (intent?.action == ACTION_STOP_SERVICE) {
             stopSelf(startId)
             return START_NOT_STICKY
